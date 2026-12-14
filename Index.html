@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM COMPROMISED // AYAN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@0,600;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0c0d10;
+            --bg-soft: #13151a;
+            --gold: #d4af37;
+            --sage: #8fa89b;
+            --rose: #c97b84;
+            --text: #e2e4e8;
+            --muted: #8a8f98;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ================= HACKER INTRO ================= */
+        #hacker-screen {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            color: #00ff41;
+            font-family: 'Courier Prime', monospace;
+            z-index: 9999;
+            padding: 15px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            text-transform: uppercase;
+            font-weight: 700;
+            line-height: 1.15;
+        }
+        .spam-line {
+            width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: clip;
+            font-size: clamp(1rem, 4vw, 2.5rem);
+            animation: glitch 0.15s infinite;
+        }
+        .spam-line:nth-child(even) { color: #ff2a2a; text-align: right; }
+        .spam-line:nth-child(3n) { color: #ffff00; }
+        
+        @keyframes glitch {
+            0% { transform: translate(0); opacity: 0.9; }
+            50% { transform: translate(-2px, 1px); opacity: 1; }
+            100% { transform: translate(2px, -1px); opacity: 0.85; }
+        }
+
+        /* ================= MAIN WEBSITE ================= */
+        #main-site {
+            display: none;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        /* HERO BANNER (Photo1) */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('Photo1.jpg') center/cover no-repeat;
+            filter: brightness(0.32) contrast(1.1) saturate(0.85);
+            z-index: 0;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            background: rgba(12, 13, 16, 0.55);
+            backdrop-filter: blur(10px);
+            padding: 45px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            max-width: 680px;
+            box-shadow: 0 0 60px rgba(0,0,0,0.9);
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 7vw, 4.5rem);
+            background: linear-gradient(45deg, var(--gold), #f0f0f0, var(--sage));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+        .hero p {
+            font-size: 1rem;
+            letter-spacing: 3px;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+        .scroll-hint {
+            position: absolute;
+            bottom: 25px;
+            z-index: 3;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: var(--gold);
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* SECTION HEADERS */
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin: 70px 0 35px;
+            padding: 0 15px;
+        }
+        .section-title::after {
+            content: '✦';
+            display: block;
+            color: var(--rose);
+            font-size: 1.1rem;
+            margin-top: 8px;
+        }
+
+        /* 50 AESTHETIC WISHES */
+        .wishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+            padding: 0 24px;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+        .wish-card {
+            background: var(--bg-soft);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-left: 3px solid var(--sage);
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: #d0d4dc;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .wish-card:hover {
+            transform: translateY(-3px);
+            border-left-color: var(--gold);
+        }
+
+        /* PHOTO FRAMES */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+            padding: 0 24px;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+        .photo-card {
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            transition: transform 0.4s ease;
+        }
+        .photo-card:hover {
+            transform: scale(1.02);
+            border-color: var(--gold);
+        }
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: contrast(1.05) saturate(0.85);
+        }
+
+        /* 50+ LANGUAGES WALL */
+        .lang-wall {
+            background: var(--bg-soft);
+            padding: 50px 20px;
+            margin: 70px 0;
+            border-top: 1px solid rgba(143, 168, 155, 0.2);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .lang-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        .lang-item {
+            background: rgba(0,0,0,0.35);
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            color: var(--text);
+        }
+        .lang-item span {
+            color: var(--gold);
+            font-size: 0.72rem;
+            display: block;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        /* NEXT BUTTON & AYAN INTRO */
+        .next-section {
+            text-align: center;
+            padding: 40px 20px 80px;
+        }
+        .next-btn {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 14px 38px;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+        .next-btn:hover {
+            background: var(--gold);
+            color: #0c0d10;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+        }
+
+        #ayan-intro {
+            display: none;
+            min-height: 80vh;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            text-align: center;
+            animation: fadeIn 1s ease forwards;
+        }
+        .intro-card {
+            background: var(--bg-soft);
+            border: 1px solid rgba(143, 168, 155, 0.3);
+            padding: 40px 28px;
+            border-radius: 20px;
+            max-width: 600px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+        }
+        .intro-card h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+        .intro-card p {
+            color: #c2c6ce;
+            line-height: 1.8;
+            font-size: 1rem;
+            margin-bottom: 14px;
+        }
+        .intro-card .sign {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--rose);
+            font-size: 1.2rem;
+            margin-top: 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= 10 SECOND HACKER INTRO ================= -->
+    <div id="hacker-screen"></div>
+
+    <!-- ================= MAIN WEBSITE ================= -->
+    <div id="main-site">
+
+        <!-- HERO BANNER (Photo1.jpg) -->
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <h1>Happy Birthday<br>Shawez</h1>
+                <p>Another year wiser, untamed & iconic.</p>
+                <div class="scroll-hint">▼ SCROLL DOWN ▼</div>
+            </div>
+        </section>
+
+        <!-- 50+ AESTHETIC & MOTIVATIONAL WISHES -->
+        <h2 class="section-title">Aesthetic & Motivational Wishes</h2>
+        <div class="wishes-grid">
+            <div class="wish-card">You carry a rare kind of quiet strength—never let the noise of the world dull your spark.</div>
+            <div class="wish-card">May this new chapter bring you clarity, calm, and the courage to chase what truly matters.</div>
+            <div class="wish-card">You are built for better things. Keep outgrowing every version of yourself that no longer serves you.</div>
+            <div class="wish-card">Your presence is a statement without needing a single word. Stay authentic, always.</div>
+            <div class="wish-card">Success looks good on you, but peace looks even better. May you get both this year.</div>
+            <div class="wish-card">The world is full of copies—never trade your originality for validation.</div>
+            <div class="wish-card">May your struggles turn into stories of triumph and your silence into unstoppable power.</div>
+            <div class="wish-card">You have a mind that observes deeply. Protect your energy and let it build empires.</div>
+            <div class="wish-card">Every year you're becoming more of who you're meant to be. Trust the journey.</div>
+            <div class="wish-card">Keep your circle tight, your vision clear, and your heart untamed.</div>
+            <div class="wish-card">May doors open for you that no one can close, and may you walk through them fearlessly.</div>
+            <div class="wish-card">You don't follow trends—you set the frequency. Stay rare.</div>
+            <div class="wish-card">Hard times revealed your resilience; brighter days will reveal your greatness.</div>
+            <div class="wish-card">Never shrink yourself to fit in. You were made for bigger horizons.</div>
+            <div class="wish-card">May your late-night thoughts become your greatest dreams, and your dreams your reality.</div>
+            <div class="wish-card">You have an aura that speaks louder than noise. Keep that calm fire alive.</div>
+            <div class="wish-card">Today isn't just a birthday—it's a celebration of your grit and grace.</div>
+            <div class="wish-card">May you always find the strength to restart when things don't go your way.</div>
+            <div class="wish-card">Your ambition is powerful, but your character is what makes you unforgettable.</div>
+            <div class="wish-card">No matter how fast the world spins, stay rooted in who you are.</div>
+            <div class="wish-card">May this year heal old wounds and write new chapters of unstoppable energy.</div>
+            <div class="wish-card">You are a masterpiece in progress—messy, brilliant, and endlessly deep.</div>
+            <div class="wish-card">Keep turning your pain into art and your lessons into elevation.</div>
+            <div class="wish-card">May your mind stay sharp, your heart stay kind, and your spirit stay free.</div>
+            <div class="wish-card">You bring an energy into a room that can't be faked. Keep glowing.</div>
+            <div class="wish-card">Bigger blessings are on their way—stay patient, stay ready.</div>
+            <div class="wish-card">Don't chase the spotlight; be the light itself.</div>
+            <div class="wish-card">Every challenge you survived became a badge of honor. Wear them proudly.</div>
+            <div class="wish-card">May you always have the quiet confidence of someone who knows their worth.</div>
+            <div class="wish-card">You were never meant for an ordinary life. Keep pushing the boundaries.</div>
+            <div class="wish-card">Let this year be the one where your consistency meets your destiny.</div>
+            <div class="wish-card">Your silence holds more depth than loud promises. Keep that elegance.</div>
+            <div class="wish-card">May you be surrounded by people who value your mind and protect your peace.</div>
+            <div class="wish-card">The best chapters of your story haven't even been written yet.</div>
+            <div class="wish-card">Stay grounded when you win, and stay hopeful when you learn. Both build you.</div>
+            <div class="wish-card">You have a rare ability to turn ordinary moments into unforgettable memories.</div>
+            <div class="wish-card">May you never lose your childlike curiosity or your grown-up wisdom.</div>
+            <div class="wish-card">Keep looking forward—your potential has no ceiling.</div>
+            <div class="wish-card">Today, the universe celebrates a soul that refuses to be ordinary.</div>
+            <div class="wish-card">Greatness isn't loud. It's built in the quiet hours you never post online.</div>
+            <div class="wish-card">May the seeds you're planting now grow into trees no one can uproot.</div>
+            <div class="wish-card">Your story is still unfolding—make sure you're the one holding the pen.</div>
+            <div class="wish-card">You don't need to be understood by everyone; just stay true to your path.</div>
+            <div class="wish-card">May this year gift you the clarity you've been praying for.</div>
+            <div class="wish-card">Strength isn't never falling—it's how elegantly you rise. And you always do.</div>
+            <div class="wish-card">Keep that sharp mind and even sharper heart. Both will take you places.</div>
+            <div class="wish-card">May your laughter stay loud and your worries stay far away.</div>
+            <div class="wish-card">You're not behind—you're building something no one else can replicate.</div>
+            <div class="wish-card">Here's to health, mental peace, and unstoppable progress this year.</div>
+            <div class="wish-card">Keep breathing, keep believing. Your best days are already on their way to you.</div>
+        </div>
+
+        <!-- PHOTO FRAMES -->
+        <h2 class="section-title">The Aesthetic Vault</h2>
+        <div class="gallery">
+            <div class="photo-card"><img src="Photo2.jpg" alt="Shawez"></div>
+            <div class="photo-card"><img src="Photo3.jpg" alt="Shawez"></div>
+            <div class="photo-card"><img src="Photo4.jpg" alt="Shawez"></div>
+            <div class="photo-card"><img src="Photo5.jpg" alt="Shawez"></div>
+            <div class="photo-card"><img src="Photo6.jpg" alt="Shawez"></div>
+        </div>
+
+        <!-- 50+ LANGUAGES BIRTHDAY WALL -->
+        <div class="lang-wall">
+            <h2 class="section-title" style="margin-top:0;">Happy Birthday Shawez — 50+ Languages</h2>
+            <div class="lang-grid">
+                <div class="lang-item"><span>English</span>Happy Birthday, Shawez!</div>
+                <div class="lang-item"><span>Hindi</span>जन्मदिन मुबारक हो, शावेज़!</div>
+                <div class="lang-item"><span>Urdu</span>سالگرہ مبارک ہو شاویز!</div>
+                <div class="lang-item"><span>Spanish</span>¡Feliz cumpleaños, Shawez!</div>
+                <div class="lang-item"><span>French</span>Joyeux anniversaire, Shawez!</div>
+                <div class="lang-item"><span>German</span>Alles Gute zum Geburtstag, Shawez!</div>
+                <div class="lang-item"><span>Italian</span>Buon compleanno, Shawez!</div>
+                <div class="lang-item"><span>Portuguese</span>Feliz aniversário, Shawez!</div>
+                <div class="lang-item"><span>Russian</span>С днём рождения, Шавез!</div>
+                <div class="lang-item"><span>Japanese</span>お誕生日おめでとう、シャウェズ！</div>
+                <div class="lang-item"><span>Chinese</span>生日快乐，Shawez！</div>
+                <div class="lang-item"><span>Korean</span>생일 축하해요, Shawez!</div>
+                <div class="lang-item"><span>Arabic</span>عيد ميلاد سعيد شاويز!</div>
+                <div class="lang-item"><span>Turkish</span>Doğum günün kutlu olsun Shawez!</div>
+                <div class="lang-item"><span>Dutch</span>Fijne verjaardag, Shawez!</div>
+                <div class="lang-item"><span>Swedish</span>Grattis på födelsedagen, Shawez!</div>
+                <div class="lang-item"><span>Norwegian</span>Gratulerer med dagen, Shawez!</div>
+                <div class="lang-item"><span>Danish</span>Tillykke med fødselsdagen, Shawez!</div>
+                <div class="lang-item"><span>Finnish</span>Hyvää syntymäpäivää, Shawez!</div>
+                <div class="lang-item"><span>Polish</span>Wszystkiego najlepszego, Shawez!</div>
+                <div class="lang-item"><span>Czech</span>Všechno nejlepší, Shawez!</div>
+                <div class="lang-item"><span>Hungarian</span>Boldog születésnapot, Shawez!</div>
+                <div class="lang-item"><span>Romanian</span>La mulți ani, Shawez!</div>
+                <div class="lang-item"><span>Greek</span>Χρόνια πολλά, Shawez!</div>
+                <div class="lang-item"><span>Hebrew</span>יום הולדת שמח, שוויז!</div>
+                <div class="lang-item"><span>Thai</span>สุขสันต์วันเกิด Shawez!</div>
+                <div class="lang-item"><span>Vietnamese</span>Chúc mừng sinh nhật Shawez!</div>
+                <div class="lang-item"><span>Indonesian</span>Selamat ulang tahun, Shawez!</div>
+                <div class="lang-item"><span>Malay</span>Selamat hari jadi, Shawez!</div>
+                <div class="lang-item"><span>Filipino</span>Maligayang kaarawan, Shawez!</div>
+                <div class="lang-item"><span>Bengali</span>শুভ জন্মদিন, শাওয়েজ!</div>
+                <div class="lang-item"><span>Punjabi</span>ਜਨਮਦਿਨ ਦੀਆਂ ਵਧਾਈਆਂ, ਸ਼ਾਵੇਜ਼!</div>
+                <div class="lang-item"><span>Tamil</span>பிறந்தநாள் வாழ்த்துக்கள், ஷாவேஸ்!</div>
+                <div class="lang-item"><span>Telugu</span>పుట్టినరోజు శుభాకాంక్షలు, షావేజ్!</div>
+                <div class="lang-item"><span>Marathi</span>वाढदिवसाच्या शुभेच्छा, शावेज!</div>
+                <div class="lang-item"><span>Gujarati</span>જન્મદિવસની શુભેચ્છાઓ, શાવેઝ!</div>
+                <div class="lang-item"><span>Kannada</span>ಹುಟ್ಟುಹಬ್ಬದ ಶುಭಾಶಯಗಳು, ಶಾವೇಜ್!</div>
+                <div class="lang-item"><span>Malayalam</span>ജന്മദിനാശംസകൾ, ഷാവേസ്!</div>
+                <div class="lang-item"><span>Nepali</span>जन्मदिनको शुभकामना, शावेज!</div>
+                <div class="lang-item"><span>Sinhala</span>සුබ උපන්දිනයක් වේවා, ෂාවෙස්!</div>
+                <div class="lang-item"><span>Burmese</span>မွေးနေ့ပျော်ရွှင်ပါစေ Shawez!</div>
+                <div class="lang-item"><span>Khmer</span>រីករាយថ្ងៃកំណើត Shawez!</div>
+                <div class="lang-item"><span>Swahili</span>Heri ya siku ya kuzaliwa Shawez!</div>
+                <div class="lang-item"><span>Zulu</span>Usuku lokuzalwa oluhle Shawez!</div>
+                <div class="lang-item"><span>Afrikaans</span>Gelukkige verjaarsdag, Shawez!</div>
+                <div class="lang-item"><span>Yoruba</span>Ẹ ku ọjọ́ ìbí, Shawez!</div>
+                <div class="lang-item"><span>Hausa</span>Barka da ranar haihuwa, Shawez!</div>
+                <div class="lang-item"><span>Amharic</span>መልካም ልደት Shawez!</div>
+                <div class="lang-item"><span>Somali</span>Dhalasho wanaagsan Shawez!</div>
+                <div class="lang-item"><span>Persian</span>تولدت مبارک شاویز!</div>
+                <div class="lang-item"><span>Kurdish</span>Rojbûna te pîroz be Shawez!</div>
+                <div class="lang-item"><span>Welsh</span>Pen-blwydd hapus, Shawez!</div>
+                <div class="lang-item"><span>Irish</span>Lá breithe sona, Shawez!</div>
+                <div class="lang-item"><span>Icelandic</span>Til hamingju með afmælið, Shawez!</div>
+            </div>
+        </div>
+
+        <!-- NEXT BUTTON -->
+        <div class="next-section">
+            <button class="next-btn" onclick="showIntro()">NEXT ➤</button>
+        </div>
+
+        <!-- AYAN INTRO -->
+        <div id="ayan-intro">
+            <div class="intro-card">
+                <h2>About This Web</h2>
+                <p>This page was crafted with pure intent and zero expectation—just a personal gift from a friend who wanted to make your birthday unforgettable.</p>
+                <p>No templates, no mainstream noise. Every line of this code was written specifically for you, Shawez, to celebrate the rare person you are.</p>
+                <p>Keep shining, keep evolving, and never forget who you are.</p>
+                <div class="sign">— Made by Ayan</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Crafted with respect by Ayan • For Shawez
+        </div>
+    </div>
+
+    <script>
+        // ================= HACKER INTRO LOGIC =================
+        const hackerScreen = document.getElementById('hacker-screen');
+        const mainSite = document.getElementById('main-site');
+        
+        const spamTexts = [
+            "YOUR MOBILE BACKED UP BY AYAN",
+            "YOUR SYSTEM IS UNDER AYAN CONTROL",
+            "ACCESSING PRIVATE FILES...",
+            "IP LOGGED & TRACKED BY AYAN",
+            "SECURITY BREACH INITIATED",
+            "AYAN OWNS THIS TERMINAL",
+            "ENCRYPTING DEVICE DATA...",
+            "HAPPY BIRTHDAY SHAWEZ // AYAN WAS HERE",
+            "NO ESCAPE FROM AYAN",
+            "SYSTEM OVERRIDE COMPLETE"
+        ];
+
+        let spamInterval = setInterval(() => {
+            const line = document.createElement('div');
+            line.className = 'spam-line';
+            line.innerText = spamTexts[Math.floor(Math.random() * spamTexts.length)];
+            hackerScreen.appendChild(line);
+            
+            if (hackerScreen.children.length > 12) {
+                hackerScreen.removeChild(hackerScreen.firstChild);
+            }
+        }, 80);
+
+        setTimeout(() => {
+            clearInterval(spamInterval);
+            hackerScreen.style.transition = "opacity 0.8s ease";
+            hackerScreen.style.opacity = "0";
+            
+            setTimeout(() => {
+                hackerScreen.remove();
+                mainSite.style.display = "block";
+                setTimeout(() => {
+                    mainSite.style.opacity = "1";
+                }, 50);
+            }, 800);
+        }, 10000);
+
+        // ================= NEXT BUTTON LOGIC =================
+        function showIntro() {
+            const intro = document.getElementById('ayan-intro');
+            intro.style.display = 'flex';
+            intro.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
